@@ -1,0 +1,10 @@
+[
+  {
+    "index": 0,
+    "task": "pick_and_place"
+  },
+  {
+    "index": 1,
+    "task": "insert_peg"
+  }
+]

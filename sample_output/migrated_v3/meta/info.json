@@ -1,0 +1,47 @@
+{
+  "chunk_size": 1000,
+  "codebase_version": "v3.0",
+  "features": {
+    "action": {
+      "dtype": "float32",
+      "feature_index": 0,
+      "names": [
+        "dim_0",
+        "dim_1"
+      ],
+      "shape": [
+        2
+      ]
+    },
+    "observation.image": {
+      "dtype": "float32",
+      "feature_index": 1,
+      "names": [
+        "dim_0",
+        "dim_1",
+        "dim_2"
+      ],
+      "shape": [
+        3
+      ]
+    },
+    "observation.state": {
+      "dtype": "float32",
+      "feature_index": 2,
+      "names": [
+        "dim_0",
+        "dim_1",
+        "dim_2",
+        "dim_3"
+      ],
+      "shape": [
+        4
+      ]
+    }
+  },
+  "fps": 10,
+  "robot_type": "synthetic_arm_v0",
+  "total_episodes": 3,
+  "total_frames": 15,
+  "total_tasks": 2
+}

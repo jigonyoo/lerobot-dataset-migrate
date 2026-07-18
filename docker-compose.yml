@@ -1,0 +1,5 @@
+services:
+  lerobot-dataset-migrate:
+    build: .
+    network_mode: none
+    command: ["python3", "run_demo.py"]

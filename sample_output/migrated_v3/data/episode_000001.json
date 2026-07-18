@@ -1,0 +1,134 @@
+[
+  {
+    "data": {
+      "action": [
+        3.7961,
+        -5.0637
+      ],
+      "observation.image": [
+        -3.2162,
+        1.8478,
+        -0.4424
+      ],
+      "observation.state": [
+        -8.6455,
+        7.8498,
+        -6.897,
+        5.8061
+      ]
+    },
+    "episode_index": 1,
+    "frame_index": 0,
+    "timestamp": 0.0
+  },
+  {
+    "data": {
+      "action": [
+        -0.4424,
+        -0.9718
+      ],
+      "observation.image": [
+        -6.897,
+        5.8061,
+        -4.599
+      ],
+      "observation.state": [
+        -9.9569,
+        9.7263,
+        -9.3011,
+        8.6897
+      ]
+    },
+    "episode_index": 1,
+    "frame_index": 1,
+    "timestamp": 0.1
+  },
+  {
+    "data": {
+      "action": [
+        -4.599,
+        3.2999
+      ],
+      "observation.image": [
+        -9.3011,
+        8.6897,
+        -7.9043
+      ],
+      "observation.state": [
+        -9.4251,
+        9.8024,
+        -9.9835,
+        9.9647
+      ]
+    },
+    "episode_index": 1,
+    "frame_index": 2,
+    "timestamp": 0.2
+  },
+  {
+    "data": {
+      "action": [
+        -7.9043,
+        6.9608
+      ],
+      "observation.image": [
+        -9.9835,
+        9.9647,
+        -9.7465
+      ],
+      "observation.state": [
+        -7.1488,
+        8.064,
+        -8.8178,
+        9.3952
+      ]
+    },
+    "episode_index": 1,
+    "frame_index": 3,
+    "timestamp": 0.3
+  },
+  {
+    "data": {
+      "action": [
+        -9.7465,
+        9.3332
+      ],
+      "observation.image": [
+        -8.8178,
+        9.3952,
+        -9.7845
+      ],
+      "observation.state": [
+        -3.5491,
+        4.8329,
+        -6.02,
+        7.0866
+      ]
+    },
+    "episode_index": 1,
+    "frame_index": 4,
+    "timestamp": 0.4
+  },
+  {
+    "data": {
+      "action": [
+        -9.7845,
+        9.978
+      ],
+      "observation.image": [
+        -6.02,
+        7.0866,
+        -8.0113
+      ],
+      "observation.state": [
+        0.7075,
+        0.7072,
+        -2.1078,
+        3.4662
+      ]
+    },
+    "episode_index": 1,
+    "frame_index": 5,
+    "timestamp": 0.5
+  }
+]

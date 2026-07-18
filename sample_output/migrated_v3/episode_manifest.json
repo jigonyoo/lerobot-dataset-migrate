@@ -1,0 +1,29 @@
+[
+  {
+    "episode_index": 0,
+    "v21_actual_frames": 5,
+    "v21_declared_length": 5,
+    "v3_actual_frames": 5,
+    "v3_frame_end_index": 5,
+    "v3_frame_start_index": 0,
+    "v3_num_frames": 5
+  },
+  {
+    "episode_index": 1,
+    "v21_actual_frames": 6,
+    "v21_declared_length": 6,
+    "v3_actual_frames": 6,
+    "v3_frame_end_index": 11,
+    "v3_frame_start_index": 5,
+    "v3_num_frames": 6
+  },
+  {
+    "episode_index": 2,
+    "v21_actual_frames": 4,
+    "v21_declared_length": 4,
+    "v3_actual_frames": 4,
+    "v3_frame_end_index": 15,
+    "v3_frame_start_index": 11,
+    "v3_num_frames": 4
+  }
+]

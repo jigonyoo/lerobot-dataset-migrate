@@ -1,0 +1,17 @@
+LeRobot v2.1 -> v3 migration demo run summary
+================================================
+
+clean_synthetic_v21:
+  episodes=3 frames=15 features=3 tasks=2
+  checks: pass=8 fail=0 unverified=0
+  overall: PASS
+
+broken_synthetic_v21 (planted issues, expected to fail):
+  checks: pass=4 fail=3 unverified=1
+  overall: FAIL (expected)
+
+Outputs written to sample_output/:
+  migration_report.md
+  validation.csv
+  migrated_v3/ (meta/, data/, episode_manifest.json)
+  run_summary.txt

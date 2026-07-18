@@ -1,0 +1,17 @@
+dataset,check_name,status,detail,evidence
+clean_synthetic_v21,frame_count_preserved,pass,all 3 episodes: declared num_frames matches actual frame rows,episodes_checked=3
+clean_synthetic_v21,no_dropped_features,pass,all 3 declared features present after migration,"features=['action', 'observation.image', 'observation.state']"
+clean_synthetic_v21,feature_populated_in_frames,pass,all declared features appear in at least one frame,"features=['action', 'observation.image', 'observation.state']"
+clean_synthetic_v21,metadata_integrity,pass,total_episodes/total_frames/total_tasks all match actual content,total_episodes=3; total_frames=15; total_tasks=2
+clean_synthetic_v21,index_continuity,pass,episode index offsets are contiguous from 0 to 15 across 3 episodes,episode_count=3; final_offset=15
+clean_synthetic_v21,episode_not_dropped,pass,all 3 episodes carried through migration,episode_count=3
+clean_synthetic_v21,task_not_dropped,pass,all 2 tasks carried through migration,task_count=2
+clean_synthetic_v21,stats_consistency,pass,"stats for all 3 features consistent (count renamed to num_samples, values unchanged)","features=['action', 'observation.image', 'observation.state']"
+broken_synthetic_v21,frame_count_preserved,fail,1 episode(s) have a declared/actual frame-count mismatch,"mismatches=[{'episode_index': 1, 'declared_num_frames': 6, 'actual_frame_rows': 5}]"
+broken_synthetic_v21,no_dropped_features,pass,all 4 declared features present after migration,"features=['action', 'observation.image', 'observation.state', 'observation.velocity']"
+broken_synthetic_v21,feature_populated_in_frames,fail,1 declared feature(s) never appear in any frame's data,unpopulated_features=['observation.velocity']
+broken_synthetic_v21,metadata_integrity,fail,dataset-level counters in info.json do not match actual content,"total_frames={'declared': 15, 'actual': 14}"
+broken_synthetic_v21,index_continuity,pass,episode index offsets are contiguous from 0 to 15 across 3 episodes,episode_count=3; final_offset=15
+broken_synthetic_v21,episode_not_dropped,pass,all 3 episodes carried through migration,episode_count=3
+broken_synthetic_v21,task_not_dropped,pass,all 2 tasks carried through migration,task_count=2
+broken_synthetic_v21,stats_consistency,unverified,1 declared feature(s) have no v2.1 stats to compare against (never populated),unverifiable_features=['observation.velocity']

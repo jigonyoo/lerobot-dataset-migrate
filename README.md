@@ -1,7 +1,18 @@
 # LeRobot Dataset v2.1 -> v3 Migration + Validation
 
-A freelance data/robotics-ops sample. Part of a "robotics-ops bridge"
-portfolio series.
+Migrates a LeRobot dataset from the v2.1 on-disk layout to the v3 layout and
+then proves the migration held: it reads a v2.1 directory into a typed
+model, transforms it through explicit, documented field/structure mapping
+rules, and validates with measured checks -- frame counts preserved, no
+dropped features/episodes/tasks, metadata counters consistent, index offsets
+contiguous, stats carried through correctly -- before writing a Markdown
+migration report and a CSV validation manifest. One command runs it end to
+end against a small synthetic dataset and a second "broken" dataset with
+planted issues, so the validator is shown catching problems instead of
+always saying "looks fine." It works from the publicly documented v2.1 and
+v3 layouts modeled in `SCHEMA.md` and a synthetic generator, so treat it as
+a well-tested reference implementation of a plausible mapping, not a drop-in
+production migrator.
 
 **Who wrote this:** a data/automation engineer, not a robot-runtime or
 ML-research engineer. This is a **dataset format migration and validation

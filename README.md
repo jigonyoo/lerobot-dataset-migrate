@@ -14,6 +14,58 @@ v3 layouts modeled in `SCHEMA.md` and a synthetic generator, so treat it as
 a well-tested reference implementation of a plausible mapping, not a drop-in
 production migrator.
 
+## Measured on a real dataset
+
+The migration model above is exercised against synthetic fixtures. On
+2026-08-16 the metadata layer was additionally run against a **real** LeRobot
+v2.1 dataset published on the Hub -- `lerobot/pusht` at revision `v2.1`:
+
+```
+$ python3 check_hub_dataset.py <dataset-root>
+  codebase_version : v2.1
+  declared         : 206 episodes / 25650 frames / 1 tasks / 11 features
+
+  [PASS] declared_episode_count              info.total_episodes matches the episode records
+  [PASS] declared_frame_total                info.total_frames equals the sum of episode lengths
+  [PASS] declared_task_count                 info.total_tasks matches meta/tasks.jsonl
+  [PASS] episode_index_continuity            episode indices are contiguous from 0
+  [PASS] stats_counts_match_episode_lengths  every episode's statistics count equals its declared length
+  [PASS] every_feature_has_stats             every declared feature has populated statistics
+  [PASS] all_features_aggregated             every feature's per-episode statistics combined cleanly
+  [----] frame_count_preserved   frame rows were not read (Parquet); metadata-level run
+  [----] feature_populated       "
+  [----] metadata_integrity      "
+  [----] index_continuity        "
+
+  pass=7 fail=0 unverified=4
+```
+
+Three things the synthetic fixtures could not have taught, all found by that
+first real run and all fixed before anything shipped:
+
+1. **`observation.image` statistics are nested `[3,1,1]`**, not a flat vector.
+   Aggregation now preserves whatever nesting the source had.
+2. **`next.done` and `next.success` are boolean features**, so their `min`/`max`
+   arrive as `false`/`true`.
+3. **One unreadable feature used to kill the whole run.** It no longer does:
+   the feature is reported as un-aggregated and the other ten are still audited.
+   Structural damage to the file itself still stops the run.
+
+### What a metadata-level run does and does not claim
+
+Real v2.1 stores frame rows as Parquet and this package reads no Parquet, so
+the four frame-level checks are reported `unverified` **with their reason**
+rather than approximated. A metadata pass means *the dataset's own bookkeeping
+is self-consistent* -- two independently written files agreeing about the same
+episodes. It does not mean the frame data is intact. Those are different
+claims and this tool does not blur them.
+
+The check worth singling out is `stats_counts_match_episode_lengths`:
+`meta/episodes.jsonl` and `meta/episodes_stats.jsonl` are written by different
+parts of the pipeline, so a disagreement between them means one is wrong --
+which is the shape of the episode/frame corruption reported upstream as
+LeRobot issue #2401.
+
 **Who wrote this:** a data/automation engineer, not a robot-runtime or
 ML-research engineer. This is a **dataset format migration and validation
 tool** — the kind of infrastructure/data-engineering work that sits
